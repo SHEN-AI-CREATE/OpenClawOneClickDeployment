@@ -1,0 +1,21 @@
+# Build output
+output/
+*.exe
+
+# Large installers - do not commit
+resources/node/*.msi
+resources/git/*.exe
+resources/python/*.exe
+
+# NSIS
+nsis-3.11-setup.exe
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
