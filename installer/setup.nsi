@@ -28,31 +28,31 @@ FunctionEnd
 
 Section "main"
     SetOutPath "$INSTDIR"
-    File /r "..\resources\*.*"
+    File /r "..\resources"
     File "install-openclaw.bat"
 
     DetailPrint "Installing Node.js..."
-    ExecWait 'msiexec /i "$INSTDIR\resources\node\*.msi" /quiet /norestart'
+    ExecWait 'msiexec /i "$INSTDIR\resources\node\node-v24.13.1-x64.msi" /qn /norestart'
     DetailPrint "Node.js installed"
 
     DetailPrint "Installing Git..."
-    ExecWait '"$INSTDIR\resources\git\*.exe" /VERYSILENT /NORESTART'
+    ExecWait 'cmd /c "start /wait "" "$INSTDIR\resources\git\Git-2.53.0-64-bit.exe" /VERYSILENT /NORESTART"'
     DetailPrint "Git installed"
 
     DetailPrint "Installing Python..."
-    ExecWait '"$INSTDIR\resources\python\*.exe" /quiet InstallAllUsers=1 PrependPath=1'
+    ExecWait 'cmd /c "start /wait "" "$INSTDIR\resources\python\python-3.13.12-amd64.exe" /quiet InstallAllUsers=1 PrependPath=1 Include_test=0 SimpleInstall=1"'
     DetailPrint "Python installed"
-
-    DetailPrint "Installing OpenClaw (reading from commands.txt)..."
-    ExecWait '"$INSTDIR\installer\install-openclaw.bat"'
+    
+    DetailPrint "Installing OpenClaw..."
+    ExecWait '"$INSTDIR\install-openclaw.bat"'
     DetailPrint "OpenClaw installed"
 
     DetailPrint "Copying config files to user directory..."
-    ExecWait 'cmd /c "xcopy /E /I /Y "$INSTDIR\resources\config" "$USER_DIR"'
+    ExecWait 'cmd /c "xcopy /E /I /Y "$INSTDIR\resources\config\.openclaw" "$USER_DIR\.openclaw\""'
     DetailPrint "Config files copied"
 
     DetailPrint "Copying files to D: drive root..."
-    ExecWait 'cmd /c "xcopy /E /I /Y "$INSTDIR\resources\drive_d" D:\"'
+    ExecWait 'cmd /c "if exist "$INSTDIR\resources\drive_d" xcopy /E /I /Y "$INSTDIR\resources\drive_d" D:\"'
     DetailPrint "D: drive files copied"
 
     WriteUninstaller "$INSTDIR\uninstall.exe"

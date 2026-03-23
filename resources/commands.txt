@@ -1,1 +1,2 @@
-npm i -g openclaw@2026.3.13
+Set-ExecutionPolicy RemoteSigned -Scope Process -Force
+npm i -g openclaw
